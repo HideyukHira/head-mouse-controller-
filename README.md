@@ -1,51 +1,51 @@
 # Project "Antigravity" 
 
-USBカメラの映像から顔の動きを判定し、マウスカーソルをハンズフリーで操作するためのPythonプログラムです。
+A Python program for hands-free mouse cursor control by tracking human head movements through a standard USB camera.
 
-## 特徴
-- MediaPipeを用いて、顔のランドマーク（鼻の先端）をリアルタイムにトラッキングします。
-- 顔の動きに合わせてOSのマウスカーソルが連動して動きます。
-- 指数移動平均（EMA）を採用し、不要なブレを防ぐスムージング処理を実装しています。
-- 画面の四隅にカーソルを移動させることで強制終了できる安全機能（FailSafe）を搭載しています。
+## Features
+- Real-time face landmark tracking (targeting the nose tip) using MediaPipe.
+- The OS mouse cursor moves dynamically corresponding to the user's head movement.
+- Built-in Exponential Moving Average (EMA) smoothing to prevent cursor jitter.
+- Integrated safety feature (FailSafe) which lets you force-quit the program simply by moving your cursor to any screen corner.
 
-## 必須環境
-- Python 3.9 以上推奨
-- USBカメラ（Webカメラ）が接続されていること
+## Requirements
+- Recommended Python 3.9+
+- A connected USB (Web) camera
 
-## インストールと実行方法
+## Installation & Usage
 
-### Windowsの場合 (簡単な方法)
-1. リポジトリをダウンロード（ZIPまたはgit clone）します。
-2. フォルダ内にある `run.bat` をダブルクリックして実行します。
-3. 自動的に必要なライブラリがインストールされ、プログラムが起動します。
+### Windows (Easy Run)
+1. Download this repository (ZIP or `git clone`).
+2. Double-click `run.bat` located inside the folder.
+3. Required libraries will automatically install and launch the system.
 
-### 手動でインストール・実行する場合
-コマンドプロンプトやターミナルを開き、以下のコマンドを順番に実行します。
+### Manual Installation & Execution
+Open your Command Prompt or Terminal and run the following sequentially:
 
 ```bash
-# 必要なライブラリをインストール
+# Install dependencies
 pip install -r requirements.txt
 
-# プログラムの起動
+# Run the program
 python main.py
 ```
 
-## 操作方法
-1. プログラムが起動すると、カメラの映像ウィンドウが表示されます。
-2. 枠の中に顔を映し、頭を動かすことでマウスカーソルが追従して動きます。
-3. **終了方法**:
-   - 映像ウィンドウがアクティブな状態で、キーボードの `q` を押す。
-   - または、マウスを画面の四隅のどこかに強制的に移動させる（FailSafe発動）。
+## How to Control
+1. When launched, a window displaying your camera feed will appear.
+2. Keep your face within the frame and move your head. The cursor will follow your direction.
+3. **To Exit/Stop**:
+   - While the video window is focused, press the `q` key on your keyboard.
+   - Alternatively, physically move your mouse cursor to any extreme corner of your display to trigger an emergency stop (FailSafe).
 
-## ライブラリ
-- opencv-python: 動画の取得と描画
-- mediapipe (v0.10.14): 顔の特徴点抽出
-- pyautogui: OSのマウス操作
-- numpy: 座標・行列計算
+## Libraries Used
+- opencv-python: Video capture and UI rendering 
+- mediapipe (v0.10.14): Head point geometry & tracking
+- pyautogui: Operating system level mouse commands
+- numpy: Mathematical matrix & coordinate calculation
 
-## 今後の拡張予定 (TODO)
-- まばたきや口の開閉による「クリック」動作の実装
-- 静止状態時のカーソルブレ補正の強化
+## Upcoming Features (TODO)
+- Implementing "Clicks" through prolonged blinking or mouth opening.
+- Enhancing cursor locking/micro-jitter cancellation during completely stationary states.
 
 ---
 *Created by [Your Name / Organization]*
